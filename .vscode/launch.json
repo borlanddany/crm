@@ -1,0 +1,86 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    // ── Backend API ────────────────────────────────────────────────────────────
+    {
+      "name": "CRM API — http",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/backend/Api/CRM.Api.csproj",
+      "launchSettingsProfile": "http"
+    },
+    {
+      "name": "CRM API — https",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/backend/Api/CRM.Api.csproj",
+      "launchSettingsProfile": "https"
+    },
+
+    // ── Aspire AppHost ─────────────────────────────────────────────────────────
+    {
+      "name": "Aspire AppHost — http",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/aspire/CRM.AppHost/CRM.AppHost.csproj",
+      "launchSettingsProfile": "http"
+    },
+    {
+      "name": "Aspire AppHost — https",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/aspire/CRM.AppHost/CRM.AppHost.csproj",
+      "launchSettingsProfile": "https"
+    },
+
+    // ── Frontend ───────────────────────────────────────────────────────────────
+    {
+      "name": "Frontend — Next.js dev",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}/frontend",
+      "serverReadyAction": {
+        "pattern": "\\s*Local:\\s+(https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    },
+
+    // ── Backend API (Docker Compose infra) ────────────────────────────────────
+    {
+      "name": "CRM API — Docker infra",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/backend/Api/CRM.Api.csproj",
+      "launchSettingsProfile": "http",
+      "preLaunchTask": "docker: infra up"
+    },
+
+    // ── Tests ──────────────────────────────────────────────────────────────────
+    {
+      "name": "Tests — run all",
+      "type": "dotnet",
+      "request": "launch",
+      "projectPath": "${workspaceFolder}/tests/CRM.Tests.csproj"
+    }
+  ],
+
+  "compounds": [
+    {
+      "name": "Full Stack — Aspire (https) + Frontend",
+      "configurations": ["Aspire AppHost — https", "Frontend — Next.js dev"],
+      "stopAll": true
+    },
+    {
+      "name": "Full Stack — Aspire (http) + Frontend",
+      "configurations": ["Aspire AppHost — http", "Frontend — Next.js dev"],
+      "stopAll": true
+    },
+    {
+      "name": "Full Stack — Docker Compose + API + Frontend",
+      "configurations": ["CRM API — Docker infra", "Frontend — Next.js dev"],
+      "stopAll": true
+    }
+  ]
+}

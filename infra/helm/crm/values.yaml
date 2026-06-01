@@ -1,0 +1,112 @@
+global:
+  imagePullSecrets: []
+
+# ── Backend ────────────────────────────────────────────────────────────────────
+backend:
+  replicaCount: 2
+
+  image:
+    repository: ghcr.io/your-org/crm-backend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 8080
+
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "256Mi"
+    limits:
+      cpu: "1000m"
+      memory: "512Mi"
+
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+
+  env:
+    ASPNETCORE_ENVIRONMENT: "Production"
+    Otel__ServiceName: "crm-backend"
+
+  # Reference to ExternalSecret names (see external-secret.yaml)
+  secretRef:
+    name: crm-backend-secrets
+
+# ── Frontend ───────────────────────────────────────────────────────────────────
+frontend:
+  replicaCount: 2
+
+  image:
+    repository: ghcr.io/your-org/crm-frontend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 3000
+
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 8
+    targetCPUUtilizationPercentage: 70
+
+  env:
+    NODE_ENV: "production"
+    NEXT_PUBLIC_KEYCLOAK_REALM: "crm"
+    NEXT_PUBLIC_KEYCLOAK_CLIENT_ID: "crm-frontend"
+
+  secretRef:
+    name: crm-frontend-secrets
+
+# ── Ingress ────────────────────────────────────────────────────────────────────
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+  hosts:
+    - host: crm.your-domain.com
+      paths:
+        - path: /api
+          pathType: Prefix
+          service: backend
+        - path: /graphql
+          pathType: Prefix
+          service: backend
+        - path: /
+          pathType: Prefix
+          service: frontend
+  tls:
+    - secretName: crm-tls
+      hosts:
+        - crm.your-domain.com
+
+# ── DB migration job ───────────────────────────────────────────────────────────
+migration:
+  enabled: true
+  image:
+    repository: ghcr.io/your-org/crm-backend
+    tag: "latest"
+
+# ── External Secrets (ESO) ────────────────────────────────────────────────────
+externalSecrets:
+  clusterSecretStoreName: "aws-parameter-store"
+  refreshInterval: "1h"

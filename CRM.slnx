@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/Backend/">
+    <Project Path="backend/Api/CRM.Api.csproj" />
+    <Project Path="backend/Application/CRM.Application.csproj" />
+    <Project Path="backend/Domain/CRM.Domain.csproj" />
+    <Project Path="backend/Infrastructure/CRM.Infrastructure.csproj" />
+    <Project Path="backend/Migrator/CRM.Migrator.csproj" />
+    <Project Path="backend/Persistence/CRM.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/Aspire/">
+    <Project Path="aspire/CRM.AppHost/CRM.AppHost.csproj" />
+    <Project Path="aspire/CRM.ServiceDefaults/CRM.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Frontend/">
+    <Project Path="frontend/CRM.Frontend.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="docker-compose.dcproj">
+      <Build />
+    </Project>
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/Unit/CRM.Tests.Unit.csproj" />
+    <Project Path="tests/Integration/CRM.Tests.Integration.csproj" />
+    <Project Path="tests/Functional/CRM.Tests.Functional.csproj" />
+    <Project Path="tests/Benchmarks/CRM.Benchmarks.csproj" />
+  </Folder>
+</Solution>

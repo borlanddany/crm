@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.4338480">
+  <PropertyGroup>
+    <!-- npm run dev starts Next.js dev server on http://localhost:3000 -->
+    <StartupCommand>npm run dev</StartupCommand>
+    <!-- Keep the dev server alive during a debug session -->
+    <StartWebServerOnDebug>true</StartWebServerOnDebug>
+    <!-- Restore: run npm install as part of solution restore -->
+    <ShouldRunNpmInstall>true</ShouldRunNpmInstall>
+    <!-- Build: skip next build in Debug (dev server compiles on the fly) -->
+    <ShouldRunBuildScript>false</ShouldRunBuildScript>
+    <ShouldRunTestScript>false</ShouldRunTestScript>
+  </PropertyGroup>
+
+  <!-- Build: run next build only in Release (CI/CD and production builds) -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <ShouldRunBuildScript>true</ShouldRunBuildScript>
+  </PropertyGroup>
+</Project>

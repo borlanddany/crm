@@ -1,0 +1,82 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>CRM.Api</RootNamespace>
+    <AssemblyName>CRM.Api</AssemblyName>
+    <PublishAot>true</PublishAot>
+    <!--
+      IL2026/IL3050: EF Core, Mapperly IQueryable projections, and HC are not fully AOT-annotated.
+      All are mitigated via TrimmerRootAssembly and compiled-model. Suppress linker noise.
+      IL2104/IL3053: aggregate "assembly produced warnings" summaries for the above.
+      IL3000/IL3002: HC reads Assembly.Location for XML doc resolution — harmless in NativeAOT.
+    -->
+    <NoWarn>$(NoWarn);IL2026;IL3050;IL2104;IL3053;IL3000;IL3002</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\CRM.Domain.csproj" />
+    <ProjectReference Include="..\Application\CRM.Application.csproj" />
+    <ProjectReference Include="..\Persistence\CRM.Persistence.csproj" />
+    <ProjectReference Include="..\Infrastructure\CRM.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\aspire\CRM.ServiceDefaults\CRM.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HotChocolate.AspNetCore" />
+    <PackageReference Include="HotChocolate.Data" />
+    <PackageReference Include="HotChocolate.AspNetCore.Authorization" />
+    <PackageReference Include="HotChocolate.Types.Analyzers" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      HotChocolate 16.x discovers resolver methods and DTO property shapes via reflection at runtime.
+      Preserve all types in every application assembly so the linker does not trim resolver methods,
+      DTO properties, or enums that HC reads reflectively to build the GraphQL schema.
+    -->
+    <TrimmerRootAssembly Include="CRM.Api" />
+    <TrimmerRootAssembly Include="CRM.Application" />
+    <TrimmerRootAssembly Include="CRM.Domain" />
+    <TrimmerRootAssembly Include="CRM.Infrastructure" />
+    <TrimmerRootAssembly Include="CRM.Persistence" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      HotChocolate 16.x uses reflection for DI parameter resolution, DataLoader, filters, sorting,
+      and authorization — none of these are fully NativeAOT-annotated. Preserve all types in every
+      HotChocolate assembly so the linker does not trim constructors the DI container needs at runtime.
+      Note: HotChocolate.Execution and HotChocolate.Fetching were merged into HotChocolate.Types in v16.
+    -->
+    <TrimmerRootAssembly Include="HotChocolate.Abstractions" />
+    <TrimmerRootAssembly Include="HotChocolate.AspNetCore" />
+    <TrimmerRootAssembly Include="HotChocolate.AspNetCore.Authorization" />
+    <TrimmerRootAssembly Include="HotChocolate.Authorization" />
+    <TrimmerRootAssembly Include="HotChocolate.CostAnalysis" />
+    <TrimmerRootAssembly Include="HotChocolate.Data" />
+    <TrimmerRootAssembly Include="HotChocolate.Language" />
+    <TrimmerRootAssembly Include="HotChocolate.Language.SyntaxTree" />
+    <TrimmerRootAssembly Include="HotChocolate.Language.Utf8" />
+    <TrimmerRootAssembly Include="HotChocolate.Language.Visitors" />
+    <TrimmerRootAssembly Include="HotChocolate.Language.Web" />
+    <TrimmerRootAssembly Include="HotChocolate.Primitives" />
+    <TrimmerRootAssembly Include="HotChocolate.Subscriptions" />
+    <TrimmerRootAssembly Include="HotChocolate.Subscriptions.InMemory" />
+    <TrimmerRootAssembly Include="HotChocolate.Transport.Sockets" />
+    <TrimmerRootAssembly Include="HotChocolate.Types" />
+    <TrimmerRootAssembly Include="HotChocolate.Types.CursorPagination" />
+    <TrimmerRootAssembly Include="HotChocolate.Types.CursorPagination.Extensions" />
+    <TrimmerRootAssembly Include="HotChocolate.Types.Errors" />
+    <TrimmerRootAssembly Include="HotChocolate.Types.Mutations" />
+    <TrimmerRootAssembly Include="HotChocolate.Types.Queries" />
+    <TrimmerRootAssembly Include="HotChocolate.Types.Scalars.Upload" />
+    <TrimmerRootAssembly Include="HotChocolate.Utilities" />
+    <TrimmerRootAssembly Include="HotChocolate.Utilities.DependencyInjection" />
+    <TrimmerRootAssembly Include="HotChocolate.Validation" />
+  </ItemGroup>
+</Project>

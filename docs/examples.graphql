@@ -1,0 +1,169 @@
+# CRM GraphQL Example Queries & Mutations
+# Use these in Banana Cake Pop (http://localhost:5000/graphql) or any GraphQL client.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# QUERIES
+# ─────────────────────────────────────────────────────────────────────────────
+
+# 1. Fetch all clients — only the fields you need (HotChocolate projection
+#    means only those columns are read from PostgreSQL)
+query GetAllClients {
+  clients {
+    id
+    name
+    email
+    phone
+    company
+    departmentId
+  }
+}
+
+# 2. Filter clients by department and sort by name ascending
+query GetClientsByDepartment {
+  clients(
+    where: { departmentId: { eq: 1 } }
+    order: [{ name: ASC }]
+  ) {
+    id
+    name
+    phone
+  }
+}
+
+# 3. Search clients by company name (case-insensitive contains)
+query SearchClientsByCompany {
+  clients(where: { company: { contains: "Acme" } }) {
+    id
+    name
+    company
+    email
+  }
+}
+
+# 4. Get all open tickets assigned to a specific employee
+query GetOpenTicketsForEmployee {
+  tickets(
+    where: {
+      and: [
+        { status: { eq: OPEN } }
+        { assignedToEmployeeId: { eq: 2 } }
+      ]
+    }
+    order: [{ id: DESC }]
+  ) {
+    id
+    subject
+    status
+    clientId
+    productId
+  }
+}
+
+# 5. Get tickets with multiple status values (IN clause)
+query GetActiveTickets {
+  tickets(
+    where: {
+      status: { in: [OPEN, IN_PROGRESS] }
+    }
+  ) {
+    id
+    subject
+    status
+    description
+    assignedToEmployeeId
+  }
+}
+
+# 6. Fetch all employees in a department with their roles
+query GetEmployeesByDepartment {
+  employees(where: { departmentId: { eq: 2 } }) {
+    id
+    name
+    email
+    role
+  }
+}
+
+# 7. Get all departments
+query GetDepartments {
+  departments {
+    id
+    name
+  }
+}
+
+# 8. Get all products belonging to a specific client
+query GetProductsForClient {
+  products(where: { ownerClientId: { eq: 1 } }) {
+    id
+    name
+    sku
+  }
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# MUTATIONS
+# ─────────────────────────────────────────────────────────────────────────────
+
+# 9. Create a new support ticket (status defaults to OPEN)
+mutation CreateSupportTicket {
+  createTicket(input: {
+    clientId: 1
+    productId: 1
+    subject: "Cannot export data to CSV"
+    description: "The export button on the reports page throws a 500 error. Steps to reproduce: navigate to Reports > Export > CSV."
+    assignedToEmployeeId: 2
+  }) {
+    id
+    subject
+    status
+    clientId
+    productId
+    assignedToEmployeeId
+  }
+}
+
+# 10. Escalate a ticket to IN_PROGRESS
+mutation EscalateTicket {
+  updateTicketStatus(input: {
+    id: 1
+    status: IN_PROGRESS
+  }) {
+    id
+    status
+  }
+}
+
+# 11. Resolve a ticket
+mutation ResolveTicket {
+  updateTicketStatus(input: {
+    id: 1
+    status: RESOLVED
+  }) {
+    id
+    status
+  }
+}
+
+# 12. Close a ticket
+mutation CloseTicket {
+  updateTicketStatus(input: {
+    id: 1
+    status: CLOSED
+  }) {
+    id
+    status
+  }
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ADMIN / CACHE MANAGEMENT (REST — not GraphQL)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Flush permission cache for a single user:
+#   POST http://localhost:5000/internal/cache/permissions/flush?userId=<keycloak-user-id>
+#   Authorization: Bearer <service-account-token>
+
+# Flush ALL permission caches:
+#   POST http://localhost:5000/internal/cache/permissions/flush
+#   Authorization: Bearer <service-account-token>

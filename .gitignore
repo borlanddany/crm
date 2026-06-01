@@ -1,0 +1,57 @@
+# ── Node / frontend ────────────────────────────────────────────────────────────
+node_modules/
+.next/
+.nuxt/
+.output/
+dist/
+out/
+build/
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.storybook-out/
+storybook-static/
+tsconfig.tsbuildinfo
+
+# ── Docusaurus ──────────────────────────────────────────────────────────────────
+docs-site/.docusaurus/
+
+# ── .NET / backend ─────────────────────────────────────────────────────────────
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.nupkg
+*.snupkg
+coverage/
+.sonarqube/
+BenchmarkDotNet.Artifacts/
+
+# ── Docker / Helm ───────────────────────────────────────────────────────────────
+infra/keycloak/data/
+infra/postgres/data/
+infra/valkey/data/
+infra/helm/generated/
+
+# ── OS ─────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ────────────────────────────────────────────────────────────────────────
+.idea/
+# .vscode/ is tracked — contains shared workspace settings, tasks and launch configs
+*.swp
+*.swo
+
+# ── Secrets ────────────────────────────────────────────────────────────────────
+*.pfx
+*.p12
+secrets/
+appsettings.Production.json

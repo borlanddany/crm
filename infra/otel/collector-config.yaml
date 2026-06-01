@@ -1,0 +1,62 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: "0.0.0.0:4317"
+      http:
+        endpoint: "0.0.0.0:4318"
+        cors:
+          allowed_origins:
+            - "http://localhost:3000"
+            - "http://localhost:5000"
+
+processors:
+  batch:
+    timeout: 5s
+    send_batch_size: 512
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 256
+
+exporters:
+  debug:
+    verbosity: detailed
+
+  # OTLP re-export (e.g. to Grafana LGTM or Aspire Dashboard).
+  # Disabled by default — uncomment and configure as needed.
+  # otlp/aspire:
+  #   endpoint: "http://aspire-dashboard:18889"
+  #   tls:
+  #     insecure: true
+
+  # Write spans to a local file for debugging
+  file/traces:
+    path: /tmp/otel-traces.json
+    rotation:
+      max_megabytes: 10
+      max_days: 1
+
+extensions:
+  health_check:
+    endpoint: "0.0.0.0:13133"
+  pprof:
+    endpoint: "0.0.0.0:1888"
+
+service:
+  extensions: [health_check, pprof]
+
+  pipelines:
+    traces:
+      receivers:  [otlp]
+      processors: [memory_limiter, batch]
+      exporters:  [debug, file/traces]
+
+    metrics:
+      receivers:  [otlp]
+      processors: [memory_limiter, batch]
+      exporters:  [debug]
+
+    logs:
+      receivers:  [otlp]
+      processors: [memory_limiter, batch]
+      exporters:  [debug]

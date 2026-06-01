@@ -1,0 +1,15 @@
+apiVersion: v2
+name: crm
+description: CRM Platform — backend API and frontend web application
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - crm
+  - graphql
+  - nextjs
+  - dotnet
+home: https://github.com/your-org/crm
+maintainers:
+  - name: Platform Team
+    email: platform@your-org.com

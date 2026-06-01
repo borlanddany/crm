@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>CRM.Tests</RootNamespace>
+    <AssemblyName>CRM.Tests.Functional</AssemblyName>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\backend\Api\CRM.Api.csproj" />
+    <ProjectReference Include="..\..\backend\Infrastructure\CRM.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\backend\Persistence\CRM.Persistence.csproj" />
+    <ProjectReference Include="..\..\backend\Application\CRM.Application.csproj" />
+    <ProjectReference Include="..\..\backend\Domain\CRM.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="Testcontainers.Redis" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Shouldly" />
+  </ItemGroup>
+</Project>

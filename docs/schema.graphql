@@ -1,0 +1,211 @@
+# CRM GraphQL Schema
+
+scalar DateTime
+
+# ── Enums ──────────────────────────────────────────────────────────────────────
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+# ── Types ──────────────────────────────────────────────────────────────────────
+
+type Department {
+  id: Int!
+  name: String!
+}
+
+type Client {
+  id: Int!
+  name: String!
+  email: String!
+  phone: String
+  company: String
+  departmentId: Int!
+}
+
+type Product {
+  id: Int!
+  name: String!
+  sku: String!
+  ownerClientId: Int!
+}
+
+type Employee {
+  id: Int!
+  name: String!
+  email: String!
+  departmentId: Int!
+  role: String!
+}
+
+type SupportTicket {
+  id: Int!
+  clientId: Int!
+  productId: Int
+  subject: String!
+  description: String!
+  status: TicketStatus!
+  assignedToEmployeeId: Int
+}
+
+# ── Filter input types ─────────────────────────────────────────────────────────
+
+input IntOperationFilterInput {
+  eq: Int
+  neq: Int
+  gt: Int
+  gte: Int
+  lt: Int
+  lte: Int
+  in: [Int]
+  nin: [Int]
+}
+
+input StringOperationFilterInput {
+  eq: String
+  neq: String
+  contains: String
+  startsWith: String
+  endsWith: String
+  in: [String]
+}
+
+input TicketStatusOperationFilterInput {
+  eq: TicketStatus
+  neq: TicketStatus
+  in: [TicketStatus]
+  nin: [TicketStatus]
+}
+
+input ClientFilterInput {
+  and: [ClientFilterInput!]
+  or: [ClientFilterInput!]
+  id: IntOperationFilterInput
+  name: StringOperationFilterInput
+  email: StringOperationFilterInput
+  phone: StringOperationFilterInput
+  company: StringOperationFilterInput
+  departmentId: IntOperationFilterInput
+}
+
+input ProductFilterInput {
+  and: [ProductFilterInput!]
+  or: [ProductFilterInput!]
+  id: IntOperationFilterInput
+  name: StringOperationFilterInput
+  sku: StringOperationFilterInput
+  ownerClientId: IntOperationFilterInput
+}
+
+input TicketFilterInput {
+  and: [TicketFilterInput!]
+  or: [TicketFilterInput!]
+  id: IntOperationFilterInput
+  clientId: IntOperationFilterInput
+  productId: IntOperationFilterInput
+  subject: StringOperationFilterInput
+  status: TicketStatusOperationFilterInput
+  assignedToEmployeeId: IntOperationFilterInput
+}
+
+input EmployeeFilterInput {
+  and: [EmployeeFilterInput!]
+  or: [EmployeeFilterInput!]
+  id: IntOperationFilterInput
+  name: StringOperationFilterInput
+  email: StringOperationFilterInput
+  departmentId: IntOperationFilterInput
+  role: StringOperationFilterInput
+}
+
+input DepartmentFilterInput {
+  and: [DepartmentFilterInput!]
+  or: [DepartmentFilterInput!]
+  id: IntOperationFilterInput
+  name: StringOperationFilterInput
+}
+
+# ── Sort input types ───────────────────────────────────────────────────────────
+
+enum SortEnumType {
+  ASC
+  DESC
+}
+
+input ClientSortInput {
+  id: SortEnumType
+  name: SortEnumType
+  email: SortEnumType
+  company: SortEnumType
+  departmentId: SortEnumType
+}
+
+input TicketSortInput {
+  id: SortEnumType
+  subject: SortEnumType
+  status: SortEnumType
+  clientId: SortEnumType
+}
+
+# ── Mutation inputs ────────────────────────────────────────────────────────────
+
+input CreateTicketInput {
+  clientId: Int!
+  productId: Int!
+  subject: String!
+  description: String!
+  assignedToEmployeeId: Int
+}
+
+input UpdateTicketStatusInput {
+  id: Int!
+  status: TicketStatus!
+}
+
+# ── Query ──────────────────────────────────────────────────────────────────────
+
+type Query {
+  """
+  Returns all clients. Supports HotChocolate projection, filtering and sorting.
+  Requires authentication.
+  """
+  clients(
+    where: ClientFilterInput
+    order: [ClientSortInput!]
+  ): [Client!]!
+
+  """Returns all products."""
+  products(
+    where: ProductFilterInput
+  ): [Product!]!
+
+  """Returns all support tickets."""
+  tickets(
+    where: TicketFilterInput
+    order: [TicketSortInput!]
+  ): [SupportTicket!]!
+
+  """Returns all employees."""
+  employees(
+    where: EmployeeFilterInput
+  ): [Employee!]!
+
+  """Returns all departments."""
+  departments(
+    where: DepartmentFilterInput
+  ): [Department!]!
+}
+
+# ── Mutation ───────────────────────────────────────────────────────────────────
+
+type Mutation {
+  """Creates a new support ticket with status OPEN."""
+  createTicket(input: CreateTicketInput!): SupportTicket!
+
+  """Updates the status of an existing support ticket."""
+  updateTicketStatus(input: UpdateTicketStatusInput!): SupportTicket!
+}

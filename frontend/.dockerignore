@@ -1,0 +1,19 @@
+# Rebuilt inside Docker
+node_modules/
+
+# Next.js build output (rebuilt inside Docker)
+.next/
+
+# .NET JS SDK artifacts
+obj/
+
+# Build cache
+*.tsbuildinfo
+
+# Local env overrides (never bake secrets into images)
+.env*.local
+
+# Misc
+.DS_Store
+Dockerfile
+.dockerignore

@@ -1,0 +1,42 @@
+{
+  // ── .NET ──────────────────────────────────────────────────────────────────────
+  "dotnet.defaultSolution": "CRM.slnx",
+
+  // ── TypeScript / Next.js ──────────────────────────────────────────────────────
+  "js/ts.tsdk.path": "frontend/node_modules/typescript/lib",
+  "eslint.workingDirectories": [
+    { "directory": "frontend", "changeProcessCWD": true }
+  ],
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+
+  // ── Formatting ────────────────────────────────────────────────────────────────
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "[csharp]": {
+    "editor.tabSize": 4,
+    "editor.defaultFormatter": "ms-dotnettools.csdevkit"
+  },
+  "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[typescriptreact]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+  "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+
+  // ── File visibility ───────────────────────────────────────────────────────────
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.next": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.next": true,
+    "**/node_modules": true
+  }
+}

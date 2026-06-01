@@ -1,0 +1,164 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    // ── .NET ───────────────────────────────────────────────────────────────────
+    {
+      "label": "restore: .NET",
+      "type": "shell",
+      "command": "dotnet restore CRM.slnx",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build: .NET",
+      "type": "shell",
+      "command": "dotnet build CRM.slnx --no-restore",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "dependsOn": "restore: .NET",
+      "problemMatcher": "$msCompile",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "build: .NET Release",
+      "type": "shell",
+      "command": "dotnet build CRM.slnx -c Release --no-restore",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "dependsOn": "restore: .NET",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test: .NET",
+      "type": "shell",
+      "command": "dotnet test tests/CRM.Tests.csproj --no-build",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "dependsOn": "build: .NET",
+      "problemMatcher": "$msCompile"
+    },
+
+    // ── Frontend ───────────────────────────────────────────────────────────────
+    {
+      "label": "restore: Frontend",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "group": "build",
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "build: Frontend",
+      "type": "shell",
+      "command": "npm run build",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "group": "build",
+      "dependsOn": "restore: Frontend",
+      "problemMatcher": []
+    },
+    {
+      "label": "dev: Frontend",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "\\$ next dev",
+          "endsPattern": "Ready in"
+        }
+      }
+    },
+
+    // ── Aspire ─────────────────────────────────────────────────────────────────
+    {
+      "label": "run: Aspire (http)",
+      "type": "shell",
+      "command": "dotnet run --project aspire/CRM.AppHost --launch-profile http",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Building\\.\\.\\.",
+          "endsPattern": "Dashboard"
+        }
+      }
+    },
+    {
+      "label": "run: Aspire (https)",
+      "type": "shell",
+      "command": "dotnet run --project aspire/CRM.AppHost --launch-profile https",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Building\\.\\.\\.",
+          "endsPattern": "Dashboard"
+        }
+      }
+    },
+
+    // ── Docker Compose ─────────────────────────────────────────────────────────
+    {
+      "label": "docker: infra up",
+      "type": "shell",
+      "command": "docker compose -f infra/docker-compose.yml up -d postgres valkey keycloak otel-collector adminer",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "docker: full up",
+      "type": "shell",
+      "command": "docker compose -f infra/docker-compose.yml up -d",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "docker: down",
+      "type": "shell",
+      "command": "docker compose -f infra/docker-compose.yml down",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    },
+    {
+      "label": "docker: logs",
+      "type": "shell",
+      "command": "docker compose -f infra/docker-compose.yml logs -f",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+
+    // ── Aggregate ──────────────────────────────────────────────────────────────
+    {
+      "label": "restore: All",
+      "dependsOn": ["restore: .NET", "restore: Frontend"],
+      "dependsOrder": "parallel",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "build: All",
+      "dependsOn": ["build: .NET", "build: Frontend"],
+      "dependsOrder": "parallel",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

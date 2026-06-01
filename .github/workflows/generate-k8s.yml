@@ -1,0 +1,40 @@
+name: Generate Helm Chart
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "aspire/CRM.AppHost/**"
+      - "backend/**"
+      - ".config/dotnet-tools.json"
+  workflow_dispatch:
+
+jobs:
+  generate:
+    name: Generate Helm chart from Aspire
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore local tools (aspire CLI)
+        run: dotnet tool restore
+
+      - name: Restore NuGet packages
+        run: dotnet restore aspire/CRM.AppHost/CRM.AppHost.csproj
+
+      - name: Generate Helm chart via aspire publish
+        run: dotnet aspire publish --project aspire/CRM.AppHost/CRM.AppHost.csproj -o infra/helm/generated
+
+      - name: Commit generated chart
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: regenerate Helm chart from Aspire [skip ci]"
+          file_pattern: "infra/helm/generated/**"

@@ -1,0 +1,20 @@
+{
+  "recommendations": [
+    // .NET / C#
+    "ms-dotnettools.csdevkit",
+    "ms-dotnettools.vscode-dotnet-runtime",
+    // Frontend
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    // GraphQL
+    "graphql.vscode-graphql-syntax",
+    // Docker / containers
+    "ms-azuretools.vscode-docker",
+    // AI
+    "github.copilot",
+    "github.copilot-chat",
+    // General
+    "editorconfig.editorconfig"
+  ]
+}

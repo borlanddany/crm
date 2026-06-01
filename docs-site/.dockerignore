@@ -1,0 +1,15 @@
+# Rebuilt inside Docker
+node_modules/
+
+# Previous local builds (dev server uses source directly)
+build/
+
+# Docusaurus / webpack caches
+.docusaurus/
+.cache-loader/
+.cache/
+
+# Misc
+.DS_Store
+Dockerfile
+.dockerignore

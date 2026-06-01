@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>CRM.Benchmarks</RootNamespace>
+    <AssemblyName>CRM.Benchmarks</AssemblyName>
+  </PropertyGroup>
+
+  <!-- Release: benchmark runner mode — BenchmarkDotNet owns the entry point -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DefineConstants>$(DefineConstants);BENCHMARK_RUNNER</DefineConstants>
+    <TestingPlatformDotnetTestSupport>false</TestingPlatformDotnetTestSupport>
+    <NoWarn>$(NoWarn);CS7022</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="TUnit" />
+    <PackageReference Include="Shouldly" />
+    <ProjectReference Include="..\..\backend\Application\CRM.Application.csproj" />
+    <ProjectReference Include="..\..\backend\Infrastructure\CRM.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\backend\Persistence\CRM.Persistence.csproj" />
+    <ProjectReference Include="..\..\backend\Domain\CRM.Domain.csproj" />
+  </ItemGroup>
+</Project>

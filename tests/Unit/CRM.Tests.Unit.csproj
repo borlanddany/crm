@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>CRM.Tests</RootNamespace>
+    <AssemblyName>CRM.Tests.Unit</AssemblyName>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\backend\Application\CRM.Application.csproj" />
+    <ProjectReference Include="..\..\backend\Infrastructure\CRM.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\backend\Domain\CRM.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit" />
+    <PackageReference Include="Shouldly" />
+  </ItemGroup>
+</Project>

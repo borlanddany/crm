@@ -1,0 +1,32 @@
+# Directories irrelevant to the backend build
+frontend/
+docs-site/
+tests/
+infra/
+docs/
+.git/
+.github/
+.vscode/
+.vs/
+.config/
+
+# Aspire: only CRM.ServiceDefaults is referenced by the API project
+aspire/CRM.AppHost/
+
+# Build artifacts
+**/bin/
+**/obj/
+
+# VS / IDE
+**/*.user
+**/*.suo
+**/.vs/
+
+# Docker Compose files
+docker-compose*.yml
+docker-compose.dcproj
+
+# Repo metadata
+README.md
+.gitignore
+.gitattributes

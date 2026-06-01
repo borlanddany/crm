@@ -1,0 +1,36 @@
+{
+  "servers": {
+    // GitHub — PR creation, issue management, code review
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${env:GITHUB_TOKEN}"
+      }
+    },
+
+    // PostgreSQL — query local dev database directly from Copilot Chat
+    // Start the DB first: docker compose -f infra/docker-compose.yml up -d postgres
+    "postgres": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://crm:crm@localhost:5432/crm"
+      ]
+    },
+
+    // Filesystem — read/write project files (scoped to workspace)
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${workspaceFolder}"
+      ]
+    }
+  }
+}
